@@ -46,7 +46,7 @@ $('#ft').outerHTML = `<footer class="ft"><div class="g">
 /* 휴대폰에서는 히어로 분자 그림을 제목 위로 */
 const net = $('.net');
 if (net) { const mq = matchMedia('(max-width:700px)');
-  const fit = () => { net.setAttribute('viewBox', mq.matches ? '0 50 470 330' : '0 0 1200 760'); net.setAttribute('preserveAspectRatio', mq.matches ? 'xMidYMin meet' : 'xMidYMid slice'); };
+  const fit = () => { net.setAttribute('viewBox', mq.matches ? '55 185 330 232' : '0 0 1200 760'); net.setAttribute('preserveAspectRatio', mq.matches ? 'xMidYMin meet' : 'xMidYMid slice'); };
   mq.addEventListener('change', fit); fit(); }
 
 /* ---------- shared renderers ---------- */
@@ -61,9 +61,9 @@ if (recent) recent.innerHTML = PUBS.slice(0, 3).map(p => `<article class="pc">
   <div class="pb"><p class="ci">${cite(p)}</p><h3>${esc(p.t)}</h3><p class="au">${esc(p.a.split(',')[0].replace(/[‡*]/g, ''))} et al.</p></div>
   <a class="bar" href="${esc(p.url)}" target="_blank" rel="noopener">View article <span aria-hidden="true">↗</span></a></article>`).join('');
 const areasMini = $('#areas-mini');
-if (areasMini) areasMini.innerHTML = RESEARCH.map(r => `<a href="research.html#${r.id}"><span>${esc(r.short)}</span><small>${PUBS.filter(p => p.area.includes(r.id)).length} papers</small></a>`).join('');
+if (areasMini) areasMini.innerHTML = RESEARCH.map(r => `<a href="research.html#${r.id}"><div class="ai">${pic(r.home || r.img, r.title, r.short)}</div><span>${esc(r.short)}</span><small>${PUBS.filter(p => p.area.includes(r.id)).length} papers</small></a>`).join('');
 const piHome = $('#pi-photo');
-if (piHome) piHome.innerHTML = pic(PI.photo, PI.name, 'HGL');
+if (piHome) piHome.innerHTML = pic(PI.photo, PI.name, 'HGL');  /* 전신 사진 카드 */
 
 /* research */
 const rl = $('#research-list');
@@ -76,7 +76,7 @@ if (rl) rl.innerHTML = RESEARCH.map(r => {
 
 /* people */
 const pi = $('#pi');
-if (pi) pi.innerHTML = `<div class="pph">${pic(PI.photo, PI.name, 'HGL')}</div><div>
+if (pi) pi.innerHTML = `<div class="pfull">${pic(PI.photo, PI.name, 'HGL')}</div><div>
   <p class="role">Principal Investigator</p><h2>${esc(PI.name)} <span>${esc(PI.ko)}</span></h2><p class="ttl">${esc(PI.title)}</p>
   <p class="lead" style="margin:0 0 22px">${esc(PI.focus)}</p>
   <div class="cv"><div><h4>Education</h4>${PI.education.map(([y,t]) => `<p><b>${y}</b>${esc(t)}</p>`).join('')}</div>

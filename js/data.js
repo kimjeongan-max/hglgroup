@@ -37,6 +37,11 @@ const PI = {
   ]
 };
 
+/* 연구 분야
+   - img : 연구 페이지(research.html)에 크게 나오는 그림
+   - home: 홈 화면 Research 칸에 작게 나오는 그림 (없으면 img를 그대로 씀)
+   그림을 바꾸려면 images/ 폴더에 새 파일(예: research01-new.png)을 넣고 경로만 바꾸면 됩니다.
+   가로로 긴 그림(가로:세로 = 2:1 정도)이 가장 잘 맞습니다. */
 const RESEARCH = [
   {
     id: "cross-coupling",
