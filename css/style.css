@@ -57,8 +57,6 @@ p{margin:0 0 1em}
 .pagehead{background:var(--soft);padding:clamp(56px,8vw,96px) max(5vw,16px) clamp(40px,5vw,64px);text-align:center;position:relative;overflow:hidden}
 .pagehead p{font-family:var(--serif);color:var(--mute);max-width:640px;margin:0 auto;font-weight:300;font-size:18px}
 .pagehead .t{color:var(--accent)}
-.pagehead svg.deco{position:absolute;right:-40px;top:-30px;width:340px;opacity:.7;pointer-events:none}
-@media(max-width:700px){.pagehead svg.deco{width:220px;opacity:.35}}
 
 /* ---------- footer ---------- */
 .ft{border-top:1px solid var(--line);padding:48px max(5vw,16px) 28px;font-size:15px;color:var(--mute)}
@@ -70,26 +68,15 @@ p{margin:0 0 1em}
 @media(max-width:760px){.ft .g{grid-template-columns:1fr}}
 
 /* ---------- home ---------- */
-.hero{position:relative;min-height:calc(100svh - 68px);display:grid;place-items:center;background:var(--soft);overflow:hidden;padding:72px max(5vw,16px)}
-.hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48'%3E%3Cpath d='M28 6 44 34H12z' fill='none' stroke='%23a9a9bb' stroke-opacity='.28'/%3E%3C/svg%3E")}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 50% 50%,var(--soft) 35%,transparent 100%);pointer-events:none}
-.sc{position:absolute;width:clamp(190px,19vw,300px);pointer-events:none}
-.sc.l{left:3vw;top:14%}.sc.r{right:3vw;bottom:9%}
-.tt{position:absolute;width:clamp(56px,6vw,90px);pointer-events:none}
-.tt.t1{left:2vw;bottom:6%}.tt.t2{right:5vw;top:7%}.tt.t3{left:34vw;top:4%;opacity:.6}
-.rx{display:flex;width:max-content;max-width:100%;flex-direction:column;align-items:center;gap:6px;margin:0 auto 22px}
+.hero{position:relative;min-height:calc(100svh - 68px);display:grid;place-items:center;background:var(--deep);color:#fff;overflow:hidden;padding:72px max(5vw,16px)}
 .rx svg{width:190px;height:auto}.rx span{font-size:14px;color:var(--mute);letter-spacing:.02em}
-.drift{animation:drift 9s ease-in-out infinite alternate}.drift.b{animation-duration:11s;animation-delay:-4s}
-@keyframes drift{to{transform:translateY(14px)}}
 .hx{position:relative;text-align:center;max-width:760px}
 .hero h1{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:.9}
-.hero .nm{font-size:clamp(84px,15vw,168px);font-weight:700;letter-spacing:.04em;color:var(--accent)}
-.hero .gp{font-size:clamp(24px,3.6vw,40px);font-weight:300;color:var(--mute);margin-top:4px}
-.cue{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-top:18px;font-size:13px;color:var(--mute);text-decoration:none;letter-spacing:.08em}
+.hero .nm{font-size:clamp(84px,15vw,168px);font-weight:700;letter-spacing:.04em;color:#fff}
+.hero .gp{font-size:clamp(24px,3.6vw,40px);font-weight:300;color:#c9c5f5;margin-top:4px}
+.cue{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-top:18px;font-size:13px;color:#cfcde8;text-decoration:none;letter-spacing:.08em}
 .cue svg{width:22px;height:22px;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
-@media(max-width:1000px){.sc.r,.tt.t3{display:none}.sc.l{position:relative;left:auto;top:auto;width:min(240px,60vw);margin:0 auto -8px}.hero{place-items:start center;align-content:center}}
-@media(max-width:700px){.hero{min-height:0;padding-top:36px;padding-bottom:64px}.tt{display:none}.rx svg{width:160px}}
 .areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:34px auto 40px;max-width:980px}
 .areas a{display:flex;flex-direction:column;justify-content:flex-start;gap:10px;min-height:118px;padding:14px 14px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;text-align:left;font-weight:500;font-size:18px;line-height:1.25;transition:border-color .2s,transform .2s}
 .areas a:hover{border-color:var(--orange);transform:translateY(-3px)}
@@ -215,3 +202,10 @@ p{margin:0 0 1em}
 #lbp,#lbn{top:50%;transform:translateY(-50%);width:52px;height:52px}
 #lbp{left:max(2vw,8px)}#lbn{right:max(2vw,8px)}
 .lb.one #lbp,.lb.one #lbn{display:none}
+
+/* ---------- C1: flat solid colour ---------- */
+.hero .lead{color:rgba(255,255,255,.86)}.hero .rule{color:#fff}
+.pagehead{background:var(--deep);color:#fff}.pagehead .t{color:#fff}.pagehead p{color:rgba(255,255,255,.8)}.pagehead .rule{color:#fff}
+.pubhead{background-image:none}
+.pi-band{background-image:none}
+.mapc{background-image:none}
