@@ -43,12 +43,6 @@ $('#ft').outerHTML = `<footer class="ft"><div class="g">
   <div><h4>Explore</h4><ul>${NAV.slice(1).map(([h,l]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></div>
 </div><div class="cp"><span>© ${new Date().getFullYear()} ${esc(LAB.name)} · ${esc(LAB.ko)}</span><span>${esc(LAB.dept)}</span></div></footer>`;
 
-/* 휴대폰에서는 히어로 분자 그림을 제목 위로 */
-const net = $('.net');
-if (net) { const mq = matchMedia('(max-width:700px)');
-  const fit = () => { net.setAttribute('viewBox', mq.matches ? '55 185 330 232' : '0 0 1200 760'); net.setAttribute('preserveAspectRatio', mq.matches ? 'xMidYMin meet' : 'xMidYMid slice'); };
-  mq.addEventListener('change', fit); fit(); }
-
 /* ---------- shared renderers ---------- */
 const jAbbr = j => j.replace(/\./g, '').split(' ').map(w => w[0]).join('').slice(0, 4);
 const cite = p => `<i>${esc(p.j)}</i> ${p.y}${p.v ? ', ' + esc(p.v) : ''}`;
